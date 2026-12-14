@@ -93,7 +93,7 @@ export async function accountChecks({ browser, check, env, base }) {
 
       // Sign in → consent.
       await page.click('#account-btn');
-      check(`${tag}: sign-in dialog offers Google and Microsoft`, await page.isVisible('#signin-google') && await page.isVisible('#signin-microsoft'));
+      check(`${tag}: sign-in dialog offers Google only (Microsoft hidden for now)`, await page.isVisible('#signin-google') && (await page.$('#signin-microsoft')) === null);
       check(`${tag}: sign-in dialog no sideways scroll`, (await overflow()) <= 0, `${await overflow()}px`);
       P.as(P.google(sub, `${sub}@example.test`));
       await page.click('#signin-google');
@@ -251,7 +251,9 @@ export async function accountChecks({ browser, check, env, base }) {
       P.deny = true;
       P.as(P.microsoft('aaaaaaaa-bbbb-4ccc-8ddd-000000000001'));
       await page.click('#account-btn');
-      await nav('#signin-microsoft');
+      await page.keyboard.press('Escape');
+      await page.goto(`${base}/auth/login/microsoft`); // no button for now; the Worker route still works
+      await ready();
       await page.waitForSelector('.toast');
       check(`${tag}: Microsoft admin approval → "use Google" message`, (await value('#toasts')).includes('administrator’s approval') && (await value('#toasts')).includes('Google'));
       P.deny = false;

@@ -37,25 +37,36 @@
 
 ## Accounts go-live (Aidan)
 Until these are done the live site says sign-in "isn't switched on yet"; guest mode works. Details: README "Accounts setup".
-1. [ ] `npx wrangler d1 migrations apply gradecalc --remote`
-2. [ ] Google OAuth app (console.cloud.google.com → Google Auth Platform): Audience **External**, then **Publish app**
+1. [x] `npx wrangler d1 migrations apply gradecalc --remote` (applied 2026-12-13)
+2. [x] Google OAuth app (console.cloud.google.com → Google Auth Platform): Audience **External**, then **Publish app**
        ("In production"). Client type **Web application**, Authorised redirect URI exactly:
        `https://gradecalc.aidanwbrown.com/auth/callback/google`
-3. [ ] Microsoft app registration (entra.microsoft.com → App registrations → New registration): Supported account types
-       **Accounts in any organizational directory (any Microsoft Entra ID tenant) and personal Microsoft accounts**.
-       Redirect URI, platform **Web**, exactly: `https://gradecalc.aidanwbrown.com/auth/callback/microsoft`.
-       Certificates & secrets → New client secret → copy its **Value** (not the Secret ID).
-       Secret expiry date: ____________ (renew before then, then `wrangler secret put MICROSOFT_CLIENT_SECRET` again)
+       Done 2026-12-13: published (In production). Domain verified in Search Console (DNS TXT); Google branding
+       verification submitted. [ ] Branding verification approved (until then Google may show the app without its
+       verified name/logo; sign-in still works).
+3. [-] Microsoft: moved to "Later" below (Google only for now; Aidan, 2026-12-13)
 4. [ ] Secrets (each command asks for the value; type/paste it in the terminal):
        `npx wrangler secret put SESSION_SECRET` (make one with
        `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`)
        `npx wrangler secret put GOOGLE_CLIENT_ID` · `npx wrangler secret put GOOGLE_CLIENT_SECRET`
-       `npx wrangler secret put MICROSOFT_CLIENT_ID` (Application (client) ID) · `npx wrangler secret put MICROSOFT_CLIENT_SECRET`
 5. [ ] Sign in on the site with Google once, then read your subject ID:
        `npx wrangler d1 execute gradecalc --remote --command "SELECT provider, subject FROM users WHERE provider = 'google'"`
        → `npx wrangler secret put ADMIN_SUB` (that `subject`). Sign out and in again: Account shows **Admin**.
-6. [ ] Test sign-in with your UWindsor Microsoft account: admin approval needed or not? If needed, add a line to the
+6. [-] (Later, with Microsoft) Test sign-in with your UWindsor Microsoft account: admin approval needed or not? If needed, add a line to the
        sign-in dialog + How to use (the "use Google" message on that error already exists).
+
+## Later
+- Microsoft sign-in (Google only for now; Aidan, 2026-12-13). The button is hidden (`SIGNIN_PROVIDERS` in
+  site/js/app.js); the Worker code, tests and the admin-approval message stay. Needs a **free Azure account** first,
+  to get a Microsoft Entra directory to register the app in.
+  - [ ] Microsoft app registration (entra.microsoft.com → App registrations → New registration): Supported account types
+    **Accounts in any organizational directory (any Microsoft Entra ID tenant) and personal Microsoft accounts**.
+    Redirect URI, platform **Web**, exactly: `https://gradecalc.aidanwbrown.com/auth/callback/microsoft`.
+    Certificates & secrets → New client secret → copy its **Value** (not the Secret ID).
+    Secret expiry date: ____________ (renew before then, then `wrangler secret put MICROSOFT_CLIENT_SECRET` again)
+  - [ ] `npx wrangler secret put MICROSOFT_CLIENT_ID` (Application (client) ID) · `npx wrangler secret put MICROSOFT_CLIENT_SECRET`
+  - [ ] Add `'microsoft'` back to `SIGNIN_PROVIDERS`; update the ui-accounts check, /help and Privacy wording
+  - [ ] Test a UWindsor Microsoft account: admin approval needed? If yes, add a line to the sign-in dialog + How to use
 
 ## Round 6 — guide + PWA
 - [x] How to use (/help), Privacy final, manifest + service worker (offline), polish (2026-11-20; the GuideWriter notes below are

@@ -1700,6 +1700,10 @@ async function resetAll() {
 const inAccount = () => sync.mode() === 'account';
 const where = () => (inAccount() ? 'your account' : 'this browser');
 const PROVIDER_LABEL = { google: 'Google', microsoft: 'Microsoft' };
+// Sign-in buttons shown. Microsoft is hidden until its app registration exists (TODO "Later"); its Worker code, the
+// "Sign in again" link for a Microsoft session and the admin-approval message all stay.
+const SIGNIN_PROVIDERS = ['google'];
+const providerNames = () => SIGNIN_PROVIDERS.map((p) => PROVIDER_LABEL[p]).join(' or ');
 const SIGNIN_NOTICE = {
   failed: 'Sign-in didn’t work. Try again, or keep using GradeCalc without an account.',
   cancelled: 'Sign-in cancelled. Nothing changed.',
@@ -1750,10 +1754,10 @@ function openSignIn() {
   const link = (p) => h('a', { class: `btn big signin-${p}`, href: `/auth/login/${p}`, id: `signin-${p}`, text: `Continue with ${PROVIDER_LABEL[p]}` });
   openDialog('dlg', h('h2', { text: 'Sign in to sync (optional)' }),
     h('p', { text: 'With an account your gradebook is saved online, so the same marks show on your phone and laptop. Without one, everything keeps working in this browser.' }),
-    h('div', { class: 'signin-buttons' }, link('google'), link('microsoft')),
+    h('div', { class: 'signin-buttons' }, ...SIGNIN_PROVIDERS.map(link)),
     h('ul', { class: 'muted small files-help' },
-      h('li', { text: 'No password is stored here: Google or Microsoft checks who you are.' }),
-      h('li', { text: 'Google and Microsoft are separate accounts here, even with the same email.' }),
+      h('li', { text: `No password is stored here: ${providerNames()} checks who you are.` }),
+      SIGNIN_PROVIDERS.length > 1 ? h('li', { text: `${SIGNIN_PROVIDERS.map((p) => PROVIDER_LABEL[p]).join(' and ')} are separate accounts here, even with the same email.` }) : null,
       h('li', { text: 'Your guest gradebook stays in this browser. After signing in you can save it to your account.' }),
       h('li', null, 'Before anything is saved you’re asked to agree to what’s stored. See ', h('a', { href: '/privacy', text: 'Privacy' }), '.')),
     h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', text: 'Not now', on: { click: () => closeDialog('dlg') } })));
@@ -1771,7 +1775,7 @@ function consentDialog(me) {
       h('p', { text: `You’re signed in with ${PROVIDER_LABEL[me.account.provider] || 'your account'}${me.account.email ? ` as ${me.account.email}` : ''}. To sync, GradeCalc stores:` }),
       h('ul', { class: 'consent-list' },
         h('li', { text: 'your gradebook: terms, courses, marks, settings, history and Recently deleted;' }),
-        h('li', { text: 'your sign-in ID from Google or Microsoft, and your email (shown on your Account page only);' }),
+        h('li', { text: `your sign-in ID from ${PROVIDER_LABEL[me.account.provider] || providerNames()}, and your email (shown on your Account page only);` }),
         h('li', { text: 'a sign-in session for up to 30 days (a random code; only a fingerprint of it is stored).' })),
       h('p', { class: 'muted small', text: 'It’s kept in a Cloudflare D1 database. Only you can see your gradebook; the site’s admin page shows only counts (accounts, saved gradebooks, sign-ins) and the total storage used. No ads, trackers or analytics. Download or delete everything at any time from Account.' }),
       h('p', { class: 'muted small' }, 'Details: ', h('a', { href: '/privacy', target: '_blank', rel: 'noopener', text: 'Privacy' }), '.'),
