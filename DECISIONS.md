@@ -165,6 +165,16 @@ Why GradeCalc is the way it is. Newest at the bottom of each section.
 - **Tests run the real Worker on a real SQLite** (`node:sqlite` running the migrations, `tests/fake-cloud.js`) with a fake
   Google/Microsoft (real RSA keys, JWKS, PKCE-checking token endpoint). ui-check drives the same Worker from the browser
   (`tests/ui-accounts.mjs`; `node tests/ui-accounts-run.mjs` runs only that part).
+- **Go-live: Google only for now** (Aidan, 2026-12-13). Registering the Microsoft app needs an Entra directory, i.e. a
+  free Azure account first; deferred to TODO "Later". The button list is `SIGNIN_PROVIDERS` in site/js/app.js; the Worker
+  code, tests and the admin-approval message stay so Microsoft can be switched on by adding it back plus its two
+  secrets. /help, the FAQ and Privacy say "Google only for now"; Privacy promises to be updated before another sign-in
+  is added.
+- **Consent and rate limits have no tables of their own** (the plan had `consents` and `rate_limits`): consent =
+  `consent_version` + `consent_at` on `users`; rate limits = Workers Rate Limiting bindings (no D1 writes).
+  `tests/worker.test.js` pins the real limits in wrangler.jsonc (2026-12-13).
+- **No `/admin` URL** (Aidan, 2026-12-14): the admin view stays the **Account** dialog → **Admin** → **Accounts and
+  storage** (`/api/admin`: 404 for non-admins, 401 signed out).
 
 ## Guide + PWA (Round 6)
 - **How to use = `/help`** (site/help.html), a static page like About and Privacy, linked from every page's nav and

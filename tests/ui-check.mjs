@@ -92,7 +92,7 @@ check('How to use: 5 getting-started steps', (await page.locator('ol.steps > li'
 check('How to use: worked example numbers shown', (await page.locator('[data-calc]').count()) === 5);
 const faqTotal = await page.locator('#faq-list .faq-item').count();
 const FAQ = { 'where stored': 'q-storage', backup: 'q-backup', curve: 'q-curve', retake: 'q-repeat', 'latest attempt': 'q-repeat',
-  'grade so far current average': 'q-sofar', projection: 'q-projection', 'coming soon': 'q-account', offline: 'q-offline',
+  'grade so far current average': 'q-sofar', projection: 'q-projection', 'need an account': 'q-account', offline: 'q-offline',
   template: 'q-template', 'admin approval': 'q-school', 'delete account': 'q-delete', 'gpa scale': 'q-gpa', 'private incognito': 'q-cleared' };
 for (const [words, id] of Object.entries(FAQ)) {
   await page.fill('#faq-search', words);

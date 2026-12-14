@@ -500,7 +500,7 @@ function renderWelcome() {
         h('button', { class: 'link', type: 'button', id: 'welcome-import', text: 'Import a file', on: { click: openFiles } }), '.'),
       h('ul', { class: 'welcome-points' },
         h('li', null, 'No account needed: your marks stay in this browser. Want them on every device? ',
-          h('button', { class: 'link', type: 'button', id: 'welcome-signin', text: 'Sign in (optional)', on: { click: openSignIn } }), '.'),
+          h('button', { class: 'link', type: 'button', id: 'welcome-signin', text: 'Sign in with Google (optional)', on: { click: openSignIn } }), '.'),
         h('li', { text: 'Grade so far, current average, projected grade and “what do I need”, labelled as projections.' }),
         h('li', { text: 'Drop lowest, bonus marks, curves, excused items, final-replaces-midterm, repeats, pass/fail.' })),
       h('p', { class: 'muted small' }, 'Letters follow the University of Windsor percentage scale by default. Change it in ',
@@ -1708,7 +1708,7 @@ const SIGNIN_NOTICE = {
   failed: 'Sign-in didn’t work. Try again, or keep using GradeCalc without an account.',
   cancelled: 'Sign-in cancelled. Nothing changed.',
   approval: 'Your school’s Microsoft account needs an administrator’s approval for GradeCalc. Sign in with Google instead, or keep using guest mode.',
-  unavailable: 'Sign-in isn’t switched on yet. Everything still works without an account.',
+  unavailable: 'Sign-in isn’t available right now. Everything still works without an account.',
   offline: 'Couldn’t reach your account (offline?). Your changes are kept on this device and sync when you’re back online.',
   expired: 'You were signed out. Sign in again to sync.',
 };

@@ -30,7 +30,7 @@
 - [x] Google + Microsoft OIDC, sessions, CSRF, rate limits, consent screen, Save to cloud, autosave/offline/conflict (2026-11-20)
 - [x] Account page (download JSON/Excel, delete), admin page (count + storage only), AuthGuard isolation tests
 - [x] Rate limits 600/min per IP + 120/min per signed-in user; email label removed from wrangler.jsonc (Aidan, 2026-11-20)
-- [ ] Go-live steps: see "Accounts go-live (Aidan)" below
+- [x] Go-live steps (Google only, 2026-12-14): see "Accounts go-live (Aidan)" below
 - [ ] Test Microsoft sign-in with a UWindsor account; if admin approval is required → keep the "use Google" message
       (already shown on that error) and add a line to the sign-in dialog + How to use
 - [ ] Check the live site after deploy: sign in with both providers, sync between two devices, delete account
@@ -45,11 +45,11 @@ Until these are done the live site says sign-in "isn't switched on yet"; guest m
        verification submitted. [ ] Branding verification approved (until then Google may show the app without its
        verified name/logo; sign-in still works).
 3. [-] Microsoft: moved to "Later" below (Google only for now; Aidan, 2026-12-13)
-4. [ ] Secrets (each command asks for the value; type/paste it in the terminal):
+4. [x] Secrets (each command asks for the value; type/paste it in the terminal):
        `npx wrangler secret put SESSION_SECRET` (make one with
        `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`)
        `npx wrangler secret put GOOGLE_CLIENT_ID` · `npx wrangler secret put GOOGLE_CLIENT_SECRET`
-5. [ ] Sign in on the site with Google once, then read your subject ID:
+5. [x] Sign in on the site with Google once, then read your subject ID:
        `npx wrangler d1 execute gradecalc --remote --command "SELECT provider, subject FROM users WHERE provider = 'google'"`
        → `npx wrangler secret put ADMIN_SUB` (that `subject`). Sign out and in again: Account shows **Admin**.
 6. [-] (Later, with Microsoft) Test sign-in with your UWindsor Microsoft account: admin approval needed or not? If needed, add a line to the
@@ -66,12 +66,13 @@ Until these are done the live site says sign-in "isn't switched on yet"; guest m
     Secret expiry date: ____________ (renew before then, then `wrangler secret put MICROSOFT_CLIENT_SECRET` again)
   - [ ] `npx wrangler secret put MICROSOFT_CLIENT_ID` (Application (client) ID) · `npx wrangler secret put MICROSOFT_CLIENT_SECRET`
   - [ ] Add `'microsoft'` back to `SIGNIN_PROVIDERS`; update the ui-accounts check, /help and Privacy wording
+  - [ ] Microsoft's scope includes `profile` (worker/oidc.js): drop it, or change Privacy's "not your name or photo"
   - [ ] Test a UWindsor Microsoft account: admin approval needed? If yes, add a line to the sign-in dialog + How to use
 
 ## Round 6 — guide + PWA
 - [x] How to use (/help), Privacy final, manifest + service worker (offline), polish (2026-11-20; the GuideWriter notes below are
       covered in /help; reviewed by all four agents)
-- [ ] When accounts go live: update /help "Accounts (optional, coming soon)", FAQ q-account and the Privacy note
+- [x] When accounts go live: update /help "Accounts (optional, coming soon)", FAQ q-account and the Privacy note
 - [x] (done, kept for reference) How to use (5 steps, every field, worked example, searchable FAQ; note that other schools may count the "latest attempt" and how to change the repeat policy), Privacy page final, manifest + service worker, launch
 - [ ] How to use must also cover (noted by GuideWriter, Round 2):
   - Repeats: UWindsor counts the best attempt; many schools count the latest. Change the default in **Settings** →
